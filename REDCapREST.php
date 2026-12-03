@@ -667,7 +667,7 @@ class REDCapREST extends AbstractExternalModule {
         if (!empty($project_id)) {
             foreach ($settings as $si => $sarray) {
                 if ($sarray['key']=='summary-page') {
-                    $url = $this->escape($this->getUrl('summary.php',false,false));
+                    $url = \REDCap::filterHtml($this->getUrl('summary.php',false,false));
                     $settings[$si]['name'] = str_replace('href="#"', 'href="'.$url.'"', $settings[$si]['name']);
                     break;
                 }
@@ -989,7 +989,7 @@ class REDCapREST extends AbstractExternalModule {
         }
         echo '</tbody></table></div>';
 
-        $url = $this->escape($this->getUrl('export_import.php', false, false));
+        $url = \REDCap::filterHtml($this->getUrl('export_import.php', false, false));
 
         $this->initializeJavascriptModuleObject();
         ?>
@@ -1228,7 +1228,7 @@ class REDCapREST extends AbstractExternalModule {
         if (!defined('PAGE')) return;
         if (empty($project_id) || PAGE!=='manager/project.php') return;
 
-        $url = $this->escape($this->getUrl('summary.php',false,false));
+        $url = \REDCap::filterHtml($this->getUrl('summary.php',false,false));
         ?>
         <script type="text/javascript">
             /*REDCap REST summary page link*/
